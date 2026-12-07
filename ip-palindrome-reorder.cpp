@@ -1,23 +1,23 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-int main(){
+int main() {
   string t;
   cin >> t;
-  
+
   int freq[26] = {0};
-  for(auto ch : t){
+  for (auto ch : t) {
     freq[ch - 'A']++;
   }
 
   int odd_count = 0;
-  for(int i = 0;i < 26;i++){
-    if(freq[i] % 2 != 0){
+  for (int i = 0; i < 26; i++) {
+    if (freq[i] % 2 != 0) {
       odd_count++;
     }
   }
 
-  if(odd_count > 1){
+  if (odd_count > 1) {
     cout << "NO SOLUTION\n";
     return 0;
   }
@@ -25,12 +25,12 @@ int main(){
   string left = "";
   string middle = "";
 
-  for(int i = 0;i<26;i++){
+  for (int i = 0; i < 26; i++) {
     char ch = 'A' + i;
-    if(freq[i] % 2 != 0){
+    if (freq[i] % 2 != 0) {
       middle.append(freq[i], ch);
-    }else{
-      left.append(freq[i]/2, ch);
+    } else {
+      left.append(freq[i] / 2, ch);
     }
   }
 
